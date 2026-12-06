@@ -5,13 +5,13 @@
 CI (`.github/workflows/security.yml`) runs on every push, every pull request, weekly
 (Mondays 04:00 UTC), and on manual dispatch:
 
-| Job | What it does | Blocks deploy on |
-| --- | --- | --- |
-| Dependency audit | `bun run audit` — `bun audit`, falling back to `npm audit` | any high/critical advisory |
-| Dependency audit | `bun run security:secrets` — source scan for credential-shaped literals | any match |
-| Build | `bun run lint` + `bun run build` | lint error or build failure |
-| SBOM | `bun run sbom` — CycloneDX 1.5 SBOM from `bun.lock` | never (informational) |
-| CodeQL analysis | GitHub CodeQL for JavaScript/TypeScript | results appear in the Security tab |
+| Job              | What it does                                                            | Blocks deploy on                   |
+| ---------------- | ----------------------------------------------------------------------- | ---------------------------------- |
+| Dependency audit | `bun run audit` — `bun audit`, falling back to `npm audit`              | any high/critical advisory         |
+| Dependency audit | `bun run security:secrets` — source scan for credential-shaped literals | any match                          |
+| Build            | `bun run lint` + `bun run build`                                        | lint error or build failure        |
+| SBOM             | `bun run sbom` — CycloneDX 1.5 SBOM from `bun.lock`                     | never (informational)              |
+| CodeQL analysis  | GitHub CodeQL for JavaScript/TypeScript                                 | results appear in the Security tab |
 
 The weekly schedule matters: advisories are published after code is written, so a
 repo with no commits can still become vulnerable.
@@ -22,7 +22,7 @@ Each scanner writes a JSON report into `security-reports/` (git-ignored).
 `bun run security:summary` merges them into markdown, and CI then:
 
 - posts/updates a single sticky comment on the pull request (marker
-  `<!-- lovable-security-summary -->`, so re-runs edit the same comment instead of
+  `<!-- herbarium-security-summary -->`, so re-runs edit the same comment instead of
   spamming new ones),
 - publishes a `security/scan-summary` commit status check (success/failure) linking
   to the workflow run,
@@ -54,7 +54,6 @@ bun run security:secrets  # hardcoded credentials in src/ and scripts/
 bun run sbom              # CycloneDX SBOM -> security-reports/sbom.cdx.json
 bun run security:summary  # render the combined markdown summary
 ```
-
 
 ## Fixing a dependency finding
 
