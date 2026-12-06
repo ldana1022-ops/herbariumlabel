@@ -78,7 +78,7 @@ jobs:
           script: |
             const fs = require('fs');
             const body = fs.readFileSync('security-reports/summary.md', 'utf8');
-            const marker = '<!-- lovable-security-summary -->';
+            const marker = '<!-- herbarium-security-summary -->';
             const { owner, repo } = context.repo;
             const issue_number = context.payload.pull_request.number;
             const comments = await github.paginate(github.rest.issues.listComments, {

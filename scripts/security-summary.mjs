@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { REPORT_DIR } from "./lib/report.mjs";
 
 const ICON = { pass: "✅", warn: "⚠️", fail: "❌" };
-const MARKER = "<!-- lovable-security-summary -->";
+const MARKER = "<!-- herbarium-security-summary -->";
 
 const reports = existsSync(REPORT_DIR)
   ? readdirSync(REPORT_DIR)

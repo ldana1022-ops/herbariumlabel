@@ -44,10 +44,10 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// Baseline security headers. Framing is deliberately left untouched so the
-// Lovable editor preview keeps working; camera stays allowed for barcode scanning.
+// Baseline security headers. Camera stays allowed for barcode scanning.
 const SECURITY_HEADERS: Record<string, string> = {
   "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(self), microphone=(), geolocation=()",
   "cross-origin-opener-policy": "same-origin-allow-popups",

@@ -254,7 +254,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-
 .label-key {
   font-weight: 700;
 }
@@ -316,7 +315,6 @@ body {
   page-break-inside: avoid;
 }
 
-
 @media print {
   html,
   body {
@@ -371,4 +369,3 @@ body {
     page-break-inside: avoid;
   }
 }
-

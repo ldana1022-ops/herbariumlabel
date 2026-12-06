@@ -83,8 +83,8 @@ for (const [key, entry] of Object.entries(lock.packages ?? {})) {
     purl,
     scope: "required",
     properties: [
-      { name: "lovable:dependency-type", value: directDeps.has(name) ? "direct" : "transitive" },
-      ...(remote ? [{ name: "lovable:resolved", value: rawVersion }] : []),
+      { name: "herbarium:dependency-type", value: directDeps.has(name) ? "direct" : "transitive" },
+      ...(remote ? [{ name: "herbarium:resolved", value: rawVersion }] : []),
     ],
   };
 
@@ -109,7 +109,7 @@ const sbom = {
   version: 1,
   metadata: {
     timestamp: new Date().toISOString(),
-    tools: [{ vendor: "lovable", name: "sbom.mjs", version: "1.0.0" }],
+    tools: [{ vendor: "herbariumlabel", name: "sbom.mjs", version: "1.0.0" }],
     component: {
       type: "application",
       "bom-ref": `pkg:npm/${pkg.name}@${pkg.version ?? "0.0.0"}`,
@@ -117,8 +117,8 @@ const sbom = {
       version: pkg.version ?? "0.0.0",
     },
     properties: [
-      { name: "lovable:git-sha", value: process.env["GITHUB_SHA"] ?? "local" },
-      { name: "lovable:git-ref", value: process.env["GITHUB_REF"] ?? "local" },
+      { name: "herbarium:git-sha", value: process.env["GITHUB_SHA"] ?? "local" },
+      { name: "herbarium:git-ref", value: process.env["GITHUB_REF"] ?? "local" },
     ],
   },
   components,
@@ -128,7 +128,7 @@ mkdirSync(REPORT_DIR, { recursive: true });
 writeFileSync(OUT, JSON.stringify(sbom, null, 2) + "\n", "utf8");
 
 const direct = components.filter((c) =>
-  c.properties?.some((p) => p.name === "lovable:dependency-type" && p.value === "direct"),
+  c.properties?.some((p) => p.name === "herbarium:dependency-type" && p.value === "direct"),
 ).length;
 const summary = `${components.length} components (${direct} direct, ${components.length - direct} transitive) — CycloneDX 1.5.`;
 
