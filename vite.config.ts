@@ -7,7 +7,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import { nitro } from "nitro/vite";
 
 // Deployment target for the server build. Override with NITRO_PRESET if needed.
-process.env.NITRO_PRESET ??= "cloudflare-module";
+if (!process.env.VERCEL) process.env.NITRO_PRESET ??= "cloudflare-module";
 
 export default defineConfig(({ command }) => ({
   resolve: {
